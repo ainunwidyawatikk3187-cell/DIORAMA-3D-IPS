@@ -20,18 +20,9 @@
     Geser 1 jari untuk memutar 360° • Cubit 2 jari untuk zoom kode
   </div>
 
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://jsdelivr.net",
-        "three/addons/": "https://jsdelivr.net"
-      }
-    }
-  </script>
-
   <script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import * as THREE from 'https://esm.sh';
+    import { OrbitControls } from 'https://esm.sh';
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xeef4f8);
@@ -101,5 +92,7 @@
   </script>
 </body>
 </html>
+
+ 
 
 
