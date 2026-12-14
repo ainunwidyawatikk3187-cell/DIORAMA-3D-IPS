@@ -13,8 +13,11 @@
       box-shadow: 0 4px 10px rgba(0,0,0,0.15); width: 88%; max-width: 400px;
     }
   </style>
-  <script src="https://jsdelivr.net"></script>
-  <script src="https://jsdelivr.net"></script>
+  <script>
+    const base = 'https://' + 'cdn.jsdelivr.net/npm/three@0.132.2/';
+    document.write('<scr' + 'ipt src="' + base + 'build/three.min.js"></scr' + 'ipt>');
+    document.write('<scr' + 'ipt src="' + base + 'examples/js/controls/OrbitControls.js"></scr' + 'ipt>');
+  </script>
 </head>
 <body>
   <div id="info">
@@ -23,95 +26,98 @@
   </div>
 
   <script>
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xeef4f8);
+    window.addEventListener('load', () => {
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xeef4f8);
 
-    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 2.2, 6.8);
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 2.2, 6.8);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(window.devicePixelRatio);
-    document.body.appendChild(renderer.domElement);
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.target.set(0, -0.1, 0);
-    controls.minDistance = 2.5;
-    controls.maxDistance = 12;
-
-    scene.add(new THREE.AmbientLight(0xffffff, 2));
-
-    const R = 1.6;
-    const height = 2.9;
-    const width = R * Math.sqrt(3);
-    const apothem = R * 0.5;
-
-    // Inti prisma solid di bagian dalam
-    const coreGeo = new THREE.CylinderGeometry(R - 0.02, R - 0.02, height, 3);
-    const coreMat = new THREE.MeshBasicMaterial({ color: 0xdbe9f4 });
-    const core = new THREE.Mesh(coreGeo, coreMat);
-    core.position.y = -0.15;
-    scene.add(core);
-
-    const loader = new THREE.TextureLoader();
-
-    // 3 Sisi Tegak Prisma (sesuai nama file baru: .png)
-    const sisiFiles = ['agrikultur.png', 'kelautan.png', 'maritim.png'];
-    const sudutSisi = [Math.PI / 3, Math.PI, (5 * Math.PI) / 3];
-
-    sisiFiles.forEach((file, i) => {
-      const tex = loader.load(file);
-      const planeGeo = new THREE.PlaneGeometry(width, height);
-      const planeMat = new THREE.MeshBasicMaterial({
-        map: tex,
-        transparent: true,
-        alphaTest: 0.05
-      });
-      const plane = new THREE.Mesh(planeGeo, planeMat);
-      const angle = sudutSisi[i];
-      plane.position.set(apothem * Math.sin(angle), -0.15, apothem * Math.cos(angle));
-      plane.rotation.y = angle;
-      scene.add(plane);
-    });
-
-    // Tutup Atas Segitiga ("3 PILAR EKONOMI INDONESIA")
-    const topGeo = new THREE.CircleGeometry(R, 3);
-    const uvAttr = topGeo.attributes.uv;
-    for (let i = 0; i < uvAttr.count; i++) {
-      const u = uvAttr.getX(i) - 0.5;
-      const v = uvAttr.getY(i) - 0.5;
-      const rot = -Math.PI / 3;
-      const nu = u * Math.cos(rot) - v * Math.sin(rot);
-      const nv = u * Math.sin(rot) + v * Math.cos(rot);
-      uvAttr.setXY(i, 0.52 + nu * 0.88, 0.50 + nv * 0.66);
-    }
-    const topMat = new THREE.MeshBasicMaterial({ map: loader.load('tutup%20atas%20diorama.png') });
-    const topCap = new THREE.Mesh(topGeo, topMat);
-    topCap.rotation.x = -Math.PI / 2;
-    topCap.rotation.z = Math.PI / 2;
-    topCap.position.y = (height / 2) - 0.145;
-    scene.add(topCap);
-
-    // Alas lingkaran biru laut
-    const baseGeo = new THREE.CylinderGeometry(2.05, 2.05, 0.22, 32);
-    const baseMat = new THREE.MeshBasicMaterial({ color: 0x3b7ea1 });
-    const base = new THREE.Mesh(baseGeo, baseMat);
-    base.position.y = -1.71;
-    scene.add(base);
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setSize(window.innerWidth, window.innerHeight);
-    });
+      renderer.setPixelRatio(window.devicePixelRatio);
+      document.body.appendChild(renderer.domElement);
 
-    function animate() {
-      requestAnimationFrame(animate);
-      controls.update();
-      renderer.render(scene, camera);
-    }
-    animate();
+      const controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.target.set(0, -0.1, 0);
+      controls.minDistance = 2.5;
+      controls.maxDistance = 12;
+
+      scene.add(new THREE.AmbientLight(0xffffff, 2));
+
+      const R = 1.6;
+      const height = 2.9;
+      const width = R * Math.sqrt(3);
+      const apothem = R * 0.5;
+
+      // Inti prisma solid di bagian dalam
+      const coreGeo = new THREE.CylinderGeometry(R - 0.02, R - 0.02, height, 3);
+      const coreMat = new THREE.MeshBasicMaterial({ color: 0xdbe9f4 });
+      const core = new THREE.Mesh(coreGeo, coreMat);
+      core.position.y = -0.15;
+      scene.add(core);
+
+      const loader = new THREE.TextureLoader();
+
+      // 3 Sisi Tegak Prisma
+      const sisiFiles = ['agrikultur.png', 'kelautan.png', 'maritim.png'];
+      const sudutSisi = [Math.PI / 3, Math.PI, (5 * Math.PI) / 3];
+
+      sisiFiles.forEach((file, i) => {
+        const tex = loader.load(file);
+        const planeGeo = new THREE.PlaneGeometry(width, height);
+        const planeMat = new THREE.MeshBasicMaterial({
+          map: tex,
+          transparent: true,
+          alphaTest: 0.05
+        });
+        const plane = new THREE.Mesh(planeGeo, planeMat);
+        const angle = sudutSisi[i];
+        plane.position.set(apothem * Math.sin(angle), -0.15, apothem * Math.cos(angle));
+        plane.rotation.y = angle;
+        scene.add(plane);
+      });
+
+      // Tutup Atas Segitiga ("3 PILAR EKONOMI INDONESIA")
+      const topGeo = new THREE.CircleGeometry(R, 3);
+      const uvAttr = topGeo.attributes.uv;
+      for (let i = 0; i < uvAttr.count; i++) {
+        const u = uvAttr.getX(i) - 0.5;
+        const v = uvAttr.getY(i) - 0.5;
+        const rot = -Math.PI / 3;
+        const nu = u * Math.cos(rot) - v * Math.sin(rot);
+        const nv = u * Math.sin(rot) + v * Math.cos(rot);
+        uvAttr.setXY(i, 0.52 + nu * 0.88, 0.50 + nv * 0.66);
+      }
+      const topMat = new THREE.MeshBasicMaterial({ map: loader.load('tutup%20atas%20diorama.png') });
+      const topCap = new THREE.Mesh(topGeo, topMat);
+      topCap.rotation.x = -Math.PI / 2;
+      topCap.rotation.z = Math.PI / 2;
+      topCap.position.y = (height / 2) - 0.145;
+      scene.add(topCap);
+
+      // Alas lingkaran biru laut
+      const baseGeo = new THREE.CylinderGeometry(2.05, 2.05, 0.22, 32);
+      const baseMat = new THREE.MeshBasicMaterial({ color: 0x3b7ea1 });
+      const base = new THREE.Mesh(baseGeo, baseMat);
+      base.position.y = -1.71;
+      scene.add(base);
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    });
   </script>
 </body>
 </html>
+
