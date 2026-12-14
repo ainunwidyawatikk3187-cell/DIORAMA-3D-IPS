@@ -45,20 +45,20 @@
       controls.maxDistance = 12;
 
       const loader = new THREE.TextureLoader();
-      const R = 1.38;
-      const height = 2.65;
+      const R = 1.45;
+      const height = 2.75;
       const width = R * Math.sqrt(3);
       const apothem = R * 0.5;
       const yCenter = 0.05;
 
-      // 3 Dinding Tegak Prisma
+      // 3 Dinding Tegak Prisma (Full menutup rapat ujung ke ujung)
       const sisiFiles = ['agrikultur.png', 'kelautan.png', 'maritim.png'];
       const sudutSisi = [Math.PI / 3, Math.PI, (5 * Math.PI) / 3];
 
       sisiFiles.forEach((file, i) => {
         const tex = loader.load(file);
-        tex.repeat.set(0.68, 0.72);
-        tex.offset.set(0.16, 0.25);
+        tex.repeat.set(0.62, 0.72);
+        tex.offset.set(0.19, 0.25);
 
         const planeGeo = new THREE.PlaneGeometry(width, height);
         const planeMat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide });
@@ -69,16 +69,16 @@
         scene.add(plane);
       });
 
-      // Tutup Atas Segitiga
+      // Tutup Atas Segitiga — Sudutnya sudah diputar pas menutup prisma (bukan bintang)
       const topGeo = new THREE.CircleGeometry(R, 3);
       const uvAttr = topGeo.attributes.uv;
       for (let i = 0; i < uvAttr.count; i++) {
         const u = uvAttr.getX(i) - 0.5;
         const v = uvAttr.getY(i) - 0.5;
-        const rot = -Math.PI / 6;
+        const rot = Math.PI / 6;
         const nu = u * Math.cos(rot) - v * Math.sin(rot);
         const nv = u * Math.sin(rot) + v * Math.cos(rot);
-        uvAttr.setXY(i, 0.48 + nu * 0.85, 0.52 + nv * 0.65);
+        uvAttr.setXY(i, 0.50 + nu * 0.82, 0.50 + nv * 0.62);
       }
       const topMat = new THREE.MeshBasicMaterial({
         map: loader.load('tutup%20atas%20diorama.png'),
@@ -86,18 +86,18 @@
       });
       const topCap = new THREE.Mesh(topGeo, topMat);
       topCap.rotation.x = -Math.PI / 2;
-      topCap.rotation.z = Math.PI / 2;
+      topCap.rotation.z = Math.PI / 6;
       topCap.position.y = yCenter + (height / 2);
       scene.add(topCap);
 
-      // Pelataran Lantai Melingkar 3 Zona
+      // Pelataran Lantai Melingkar 3 Zona (Sejajar persis di depan masing-masing sisi)
       const baseY = yCenter - (height / 2) - 0.14;
-      const baseR = 1.72;
+      const baseR = 1.78;
       const baseH = 0.28;
       const sektorWarna = [
-        { start: 0, color: 0x6a994e },
-        { start: (2 * Math.PI) / 3, color: 0x4ea8de },
-        { start: (4 * Math.PI) / 3, color: 0x8d99ae }
+        { start: 0, color: 0x6a994e },                // Depan Agrikultur (Hijau)
+        { start: (2 * Math.PI) / 3, color: 0x4ea8de }, // Depan Kelautan (Biru Laut)
+        { start: (4 * Math.PI) / 3, color: 0x8d99ae }  // Depan Maritim (Abu-abu Pelabuhan)
       ];
 
       sektorWarna.forEach((s) => {
